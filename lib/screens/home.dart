@@ -44,7 +44,7 @@ class Home extends StatelessWidget {
                       // FOTO DEL USUARIO
                       CircleAvatar(
                         radius: 74,
-                       backgroundImage: NetworkImage(user.photoURL),
+                     //  backgroundImage: NetworkImage(user.photoURL),
                         child: IconButton(
                           icon: const Icon(Icons.person, color: Colors.black),
                           onPressed: () {
@@ -60,7 +60,7 @@ class Home extends StatelessWidget {
 
                       // NOMBRE DEL USUARIO
                       Text(
-                    'Hola, ${user.name}',
+                  'Hola : calixto',//  'Hola, ${user.name}',
                         style: const TextStyle(
                           fontSize: 28,
                           fontWeight: FontWeight.bold,

@@ -33,11 +33,11 @@ class Wrapper extends StatelessWidget {
           // El 'snapshot.data' contiene el objeto User, lo que significa
           // que **el usuario SÍ ha iniciado sesión**.
           // Muestra la pantalla principal.
-          return const RegisterPage(); 
+          return const Home(); 
         } else {
           // 'snapshot.data' es null, lo que significa que **el usuario NO ha iniciado sesión**.
           // Muestra la pantalla de inicio de sesión (Login).
-          return const Home(); 
+          return const RegisterPage(); 
         }
       },
     );

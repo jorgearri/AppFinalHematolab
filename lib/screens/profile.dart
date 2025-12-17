@@ -49,14 +49,26 @@ class ProfileScreen extends StatelessWidget {
 
 
               onPressed: () {
-                //<======== checar o hacer un metodo de guardar/ Acción de guardar
-              },
+  // Aquí iría tu lógica de guardar datos
+  // ...
+
+  // Mostrar aviso emergente en verde
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(
+      content: Text('Cambios guardados con éxito'),
+      backgroundColor: Colors.green, // color verde
+      duration: Duration(seconds: 2),
+      behavior: SnackBarBehavior.floating, // opcional
+    ),
+  );
+},
+
 
 
 
 
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.blue,
+                backgroundColor: Colors.green,
                 padding: const EdgeInsets.symmetric(vertical: 16),
               ),
               child: const Text('Guardar', style: TextStyle(fontSize: 16)),

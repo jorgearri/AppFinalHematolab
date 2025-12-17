@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:aplicacion/screens/listaServicios.dart';
 
 class HorasDisponibles extends StatefulWidget {
   const HorasDisponibles({super.key});
@@ -133,34 +134,46 @@ class _HorasDisponiblesState extends State<HorasDisponibles> {
                 },
               ),
             ),
+            
+            
             // Botón de confirmación (opcional, pero útil)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8.0),
-              child: SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: _selectedTime != null
-                      ? () {
-                          // Acción al confirmar la hora seleccionada
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text('Cita confirmada para: $_selectedTime'),
-                            ),
-                          );
-                        }
-                      : null, // Deshabilitado si no hay hora seleccionada
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.redAccent,
-                    padding: const EdgeInsets.symmetric(vertical: 15),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                  ),
-                  child: const Text(
-                    'Confirmar Hora',
-                    style: TextStyle(fontSize: 18, color: Colors.white),
-                  ),
-                ),
-              ),
-            ),
+Padding(
+padding: const EdgeInsets.symmetric(vertical: 8.0),
+child: SizedBox(
+ width: double.infinity,
+ child: ElevatedButton(
+   onPressed: _selectedTime != null
+       ? () {
+           // Acción al confirmar la hora seleccionada
+           ScaffoldMessenger.of(context).showSnackBar(
+             SnackBar(
+               content: Text('Cita confirmada para: $_selectedTime'),
+             ),
+           );
+
+           // Navegar a la pantalla LaboratorioClinicoPage
+           Navigator.push(
+             context,
+             MaterialPageRoute(
+               builder: (context) => LaboratorioClinicoPage(),
+             ),
+           );
+         }
+       : null, // Deshabilitado si no hay hora seleccionada
+   style: ElevatedButton.styleFrom(
+     backgroundColor: Colors.redAccent,
+     padding: const EdgeInsets.symmetric(vertical: 15),
+     shape: RoundedRectangleBorder(
+       borderRadius: BorderRadius.circular(10),
+     ),
+   ),
+   child: const Text(
+     'Confirmar cita',
+     style: TextStyle(fontSize: 16, color: Colors.white),
+   ),
+ ),
+),
+)
           ],
         ),
       ),

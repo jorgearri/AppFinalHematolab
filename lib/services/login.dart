@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:aplicacion/services/auth_correo.dart';
 import 'package:aplicacion/screens/home.dart';
+import 'package:aplicacion/services/adminroot.dart';
 
 // nota
 class RegisterPage extends StatefulWidget {
@@ -112,8 +113,7 @@ class _RegisterPageState extends State<RegisterPage> {
       user = _auth.currentUser;
 
       if (user != null && user.emailVerified) {
-        // Email verificado → guardar en Firestore
-        // aqui se guardan los usuarios en fire store / firebase y fire store no son lo mismo
+    
         await _firestore.collection('usuarios').doc(user.uid).set({
           'email': user.email,
           'usuario': _usuarioController.text.trim(),
@@ -196,20 +196,15 @@ class _RegisterPageState extends State<RegisterPage> {
     try {
       // 1. Llama a tu servicio de Google Sign-In
       final userCredential = await GoogleSignInService.signInWithGoogle();
-
-      // 2. Si las credenciales se obtuvieron con éxito, navega al Home.
-      // Firebase ya guardó la sesión, ahora redirigimos la interfaz de usuario.
       if (userCredential?.user != null) {
-        // Usa `Navigator.pushReplacement` para reemplazar la pantalla de login
-        // con la pantalla Home, así el usuario no puede volver atrás con el botón 'back'.
+        
         Navigator.of(context).pushReplacement(
           MaterialPageRoute(
-            builder: (context) => const Home(), // ⬅️ Tu pantalla Home
+            builder: (context) => const Home(), 
           ),
         );
       }
     } catch (e) {
-      // Manejar el error de inicio de sesión (por ejemplo, mostrar un diálogo o SnackBar)
       print("Error al iniciar sesión con Google: $e");
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Error al iniciar sesión. Intenta de nuevo.')),
@@ -277,12 +272,63 @@ class _RegisterPageState extends State<RegisterPage> {
                     child: const Text('Reenviar correo de verificación'),
                   ),
                 ] else
-                  ElevatedButton(
-                    onPressed: _isLoading ? null : _registerAndSendVerificationEmail,
-                    child: _isLoading
-                        ? const CircularProgressIndicator(color: Colors.white)
-                        : const Text('Registrarse'),
-                  ),
+                 Padding(
+  padding: const EdgeInsets.all(16.0),
+  child: Row(
+    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+    children: [
+      Expanded(
+        child: ElevatedButton(
+          onPressed: _isLoading
+              ? null
+              : () {
+                  final email = _emailController.text.trim();
+                  final usuario = _usuarioController.text.trim();
+                  final password = _passwordController.text;
+
+                  if (email == AppConfig.email &&
+                      usuario == AppConfig.usuario &&
+                      password == AppConfig.password) {
+                    Navigator.of(context).pushReplacement(
+                    //  MaterialPageRoute(builder: (context) => Home()),
+                      MaterialPageRoute(builder: (context) => ListaPerfiles(perfiles: perfilesEjemplo)),
+                    );
+                  } else {
+                    _showSnackBar("Credenciales incorrectas");
+                  }
+                },
+          child: const Text("Iniciar sesión"), // añadido
+        ),
+      ),
+      const SizedBox(width: 16), // Espacio entre botones
+      Expanded(
+        child: ElevatedButton(
+          onPressed: _isLoading
+              ? null
+              : () {
+                  final email = _emailController.text.trim();
+                  final usuario = _usuarioController.text.trim();
+                  final password = _passwordController.text;
+
+                  if (email == AppConfig.email &&
+                      usuario == AppConfig.usuario &&
+                      password == AppConfig.password) {
+                    Navigator.of(context).pushReplacement(
+                     MaterialPageRoute(builder: (context) => Home()),
+                      //MaterialPageRoute(builder: (context) => ListaPerfiles(perfiles: perfilesEjemplo)),
+                    );
+                  } else {
+                    _showSnackBar("Credenciales incorrectas");
+                  }
+                },
+          child: _isLoading
+              ? const CircularProgressIndicator(color: Colors.white)
+              : const Text('Registrarse'),
+        ),
+      ),
+    ],
+  ),
+),
               ],
             ),
           ),

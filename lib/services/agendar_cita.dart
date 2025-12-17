@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:table_calendar/table_calendar.dart';
+import 'package:aplicacion/screens/listaServicios.dart';
 //import 'firebase_op';  <= arreglar esto, solo falta ejecutar el comando firebase login
 
 class CitaScreen extends StatefulWidget {
@@ -18,11 +19,28 @@ class _CitaScreenState extends State<CitaScreen> {
     '11H - 12H', '12H - 13H', '13H - 14H', '14H - 15H',
     '15H - 16H', '16H - 17H', '17H - 18H', '18H - 19H',
   ]; 
+
+
+
     
 //metodo conectado con la base de datos
  // mostrar horas disponibles segun la base de datos
   final Map<String, bool> availability = {
-  };
+  
+  '7H - 8H': true,
+  '8H - 9H': true,
+  '9H - 10H': true,
+  '10H - 11H': true,
+  '11H - 12H': true,
+  '12H - 13H': true,
+  '13H - 14H': true,
+  '14H - 15H': true,
+  '15H - 16H': true,
+  '16H - 17H': true,
+  '17H - 18H': true,
+  '18H - 19H': true,
+};
+  
 
   String? selectedSlot;
 
@@ -138,16 +156,35 @@ class _CitaScreenState extends State<CitaScreen> {
         borderRadius: BorderRadius.circular(8),
       ),
     ),
-    onPressed: selectedSlot != null
-        ? () {
-            // Aquí puedes manejar el guardado de la cita
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('Cita guardada para $selectedSlot')),
-            );
-          }
-        : null, // Deshabilitado si no hay selección
+    onPressed: () {
+      if (selectedSlot != null) {
+        // Guardar la cita
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Cita guardada para $selectedSlot')),
+        );
+
+        // Enviar a la lista de servicios (LaboratorioClinicoPage)
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (context) => LaboratorioClinicoPage(),
+          ),
+        );
+      } else {
+        // Si no hay selección, mostramos aviso
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Debes seleccionar un horario antes de guardar'),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+    },
+
+
+    // poner funcionalidad de guardar cita 
     child: const Text(
-      'Guardar',
+      'Guardar Cita',
       style: TextStyle(fontSize: 18, color: Colors.white),
     ),
   ),
