@@ -1,0 +1,90 @@
+{
+  "project_info": {
+    "project_number": "970759997231",
+    "project_id": "hematolapp",
+    "storage_bucket": "hematolapp.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:970759997231:android:5afecb951e0e35cd71c3da",
+        "android_client_info": {
+          "package_name": "com.example.aplicacion"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "970759997231-vubrbik648lgs7bm3rgku4mvd59mbqg2.apps.googleusercontent.com", 
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD9C9lxKwHbICEx-h9roe8-QBZ8pkggLqk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "970759997231-vubrbik648lgs7bm3rgku4mvd59mbqg2.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "970759997231-k7gnte3l1kfkccc2k2oe3fqn07uv0kr8.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.aplicacion"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:970759997231:android:597648c0a178a9ef71c3da",
+        "android_client_info": {
+          "package_name": "com.proyecto.hematolapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "970759997231-a7h2hof2ljnp9hhp7t6s7eviaklg9vsg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.proyecto.hematolapp",
+            "certificate_hash": "32505c72ef19a0fe05d9cf4bbb0b10bdafa1be72"
+          }
+        },
+        {
+          "client_id": "970759997231-vubrbik648lgs7bm3rgku4mvd59mbqg2.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD9C9lxKwHbICEx-h9roe8-QBZ8pkggLqk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "970759997231-vubrbik648lgs7bm3rgku4mvd59mbqg2.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "970759997231-k7gnte3l1kfkccc2k2oe3fqn07uv0kr8.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.aplicacion"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
